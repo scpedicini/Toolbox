@@ -1,0 +1,1 @@
+﻿Toolbox is meant to be included as an "existing project" to any other solutions.
