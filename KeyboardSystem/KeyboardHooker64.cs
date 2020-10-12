@@ -95,17 +95,17 @@ namespace KeyboardSystem
                 int vkCode = Marshal.ReadInt32(lParam);
                 // StandardKeys keyPressed = (StandardKeys)wParam.ToInt32();
 
-                // TODO: KeyDown and KeyUp should be invoked asynchronously so that we don't block other global keyboard handlers
                 if (kEvent != KeyEvents.KeyDown && kEvent != KeyEvents.KeyUp && kEvent != KeyEvents.SKeyDown && kEvent != KeyEvents.SKeyUp)
                 {
+
                 }
                 if (kEvent == KeyEvents.KeyDown || kEvent == KeyEvents.SKeyDown)
                 {
-                    if (KeyDown != null) KeyDown((StandardKeys)vkCode, GetShiftPressed(), GetCtrlPressed(), GetAltPressed());
+                    KeyDown?.BeginInvoke((StandardKeys)vkCode, GetShiftPressed(), GetCtrlPressed(), GetAltPressed(), callback: null, @object: null);
                 }
                 if (kEvent == KeyEvents.KeyUp || kEvent == KeyEvents.SKeyUp)
                 {
-                    if (KeyUp != null) KeyUp((StandardKeys)vkCode, GetShiftPressed(), GetCtrlPressed(), GetAltPressed());
+                    KeyUp?.BeginInvoke((StandardKeys)vkCode, GetShiftPressed(), GetCtrlPressed(), GetAltPressed(), callback: null, @object: null);
                 }
 
             }
