@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Net;
 using System.Text;
@@ -15,17 +16,23 @@ namespace Toolbox
             request.Referer = "http://google.com";
             request.Accept = "text/html, application/xhtml+xml, */*";
             request.UserAgent = "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko";
+            request.MaximumAutomaticRedirections = 4;
+            request.AutomaticDecompression = DecompressionMethods.Deflate | DecompressionMethods.GZip;
 
-            string rettext = null;
-            using (var resp = request.GetResponse())
-            using (var stream = new StreamReader(resp.GetResponseStream()))
+            string text = null;
+            using (var response = (HttpWebResponse)request.GetResponse())
             {
-                rettext = stream.ReadToEnd();
-                stream.Close();
-                resp.Close();
+                if (response.StatusCode == HttpStatusCode.OK)
+                {
+                    using (var stream = response.GetResponseStream())
+                    using (var reader = response.CharacterSet != null ? new StreamReader(stream, Encoding.GetEncoding(response.CharacterSet)) : new StreamReader(stream))
+                    {
+                        text = reader.ReadToEnd();
+                    }
+                }
             }
 
-            return rettext;
+            return text;
         }
 
         /// <summary>
