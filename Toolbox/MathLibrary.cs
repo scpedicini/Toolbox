@@ -9,6 +9,8 @@ namespace Toolbox
 {
     public static class MathLibrary
     {
+		static readonly Random Rnd;
+		
 		static MathLibrary()
 		{
 			Rnd = new Random();
