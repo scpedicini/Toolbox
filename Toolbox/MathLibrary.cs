@@ -9,7 +9,14 @@ namespace Toolbox
 {
     public static class MathLibrary
     {
-        public static float LerpList(float t, params float[] arr)
+		static MathLibrary()
+		{
+			Rnd = new Random();
+		}
+
+		public static double Random { get { lock (Rnd) { return Rnd.NextDouble(); } } }
+
+		public static float LerpList(float t, params float[] arr)
         {
             if (t <= 0f) return arr[0];
             else if (t >= 1f) return arr[arr.Length - 1];
