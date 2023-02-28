@@ -39,6 +39,7 @@ namespace Toolbox
             {
                 using (Process process = new Process())
                 {
+                    //process.StartInfo.StandardErrorEncoding = process.StartInfo.StandardOutputEncoding = Encoding.GetEncoding(65001);
                     process.StartInfo.FileName = file;
                     process.StartInfo.Arguments = args;
                     process.StartInfo.UseShellExecute = false;

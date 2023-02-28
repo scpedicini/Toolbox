@@ -56,6 +56,9 @@ namespace Toolbox
 
         public static string SanitizeAsDosArgument(this string x)
         {
+            x = Regex.Replace(x, "(?!^|.$)\"", "\"\"\""); // this should fix our triplicate issue
+
+
             if (x.Is(">") || x.Is(">>") || x.Is("<") || x.Is("<<"))
                 return x;
             if (x.IsSurroundedBy("\""))
