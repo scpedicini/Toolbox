@@ -1,0 +1,21 @@
+# exiftool config for png2webp: defines the XMP field that holds every PNG
+# text chunk verbatim (as a JSON object keyed by the chunk's keyword).
+#
+#   exiftool -config png2webp.exiftool_config -XMP-png2webp:TextChunks image.webp
+
+%Image::ExifTool::UserDefined = (
+    'Image::ExifTool::XMP::Main' => {
+        png2webp => {
+            SubDirectory => { TagTable => 'Image::ExifTool::UserDefined::png2webp' },
+        },
+    },
+);
+
+%Image::ExifTool::UserDefined::png2webp = (
+    GROUPS    => { 0 => 'XMP', 1 => 'XMP-png2webp', 2 => 'Image' },
+    NAMESPACE => { 'png2webp' => 'https://github.com/scpedicini/Toolbox/png2webp/ns/1.0/' },
+    WRITABLE  => 'string',
+    TextChunks => { },
+);
+
+1;
